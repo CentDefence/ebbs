@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Я тебя люблю</title>
+<style>
+:root{--bg:#000;--pink:#ff4d9d;--soft:#ff8fc2;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--pink);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
+#start p{margin:0;font-size:14px;color:#fff}
+#btn{background:#000;color:#fff;border:1px solid #fff;border-radius:0;padding:8px 16px;font-size:14px;font-family:inherit;cursor:pointer}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:14px;font-weight:400}
+#wall{display:none;padding:12px;line-height:1.5;word-spacing:.4em;text-align:justify}
+#wall span{font-size:12px;color:var(--pink);opacity:0;animation:in .5s forwards}
+#wall span:nth-child(3n){color:var(--soft)}
+#wall span:nth-child(5n){font-size:14px}
+@keyframes in{to{opacity:1}}
+</style>
+</head>
+<body>
+<div id="start"><p>Я тебя люблю</p><button id="btn">Я тебя тоже люблю</button></div>
+<div id="count"></div>
+<div id="wall"></div>
+<script>
+var btn=document.getElementById('btn'),start=document.getElementById('start'),count=document.getElementById('count'),wall=document.getElementById('wall');
+btn.addEventListener('click',function(){
+  btn.style.display='none';start.style.display='none';count.style.display='flex';
+  var n=3;count.textContent=n;
+  var t=setInterval(function(){
+    n--;
+    if(n>0){count.textContent=n;return}
+    clearInterval(t);count.style.display='none';showWall();
+  },1000);
+});
+function addBatch(n){
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<n;i++){
+    var s=document.createElement('span');
+    s.textContent='я тебя люблю ';
+    s.style.animationDelay=(i*0.002)+'s';
+    frag.appendChild(s);
+  }
+  wall.appendChild(frag);
+}
+function fillMore(){
+  var h=document.documentElement;
+  if(h.scrollHeight-window.scrollY-window.innerHeight<3000)addBatch(500);
+}
+function showWall(){
+  wall.style.display='block';
+  addBatch(1000);
+  window.scrollTo(0,0);
+  window.addEventListener('scroll',fillMore,{passive:true});
+  setInterval(fillMore,500);
+}
+</script>
+</body>
+</html>
